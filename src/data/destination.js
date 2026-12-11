@@ -43,10 +43,43 @@ export const festivals = [
 		image: "/images/dinagsa-festival.png",
 	},
 	{
-		name: "Pahanungod",
-		season: "Festival season · Check local calendar",
+		name: "Kayogan Festival",
+		season: "Community celebration · Check local calendar",
 		description:
-			"A community-centered celebration associated with Cadiz's cultural life. Ask the local tourism office for this year's schedule and activities.",
+			"Named after the kayog shells found abundantly in the Sicaba River, this festival celebrates the resilience and farming culture of Burgosanons.",
 		number: "02",
+		image: "/images/kayogan-festival.png",
+	},
+	{
+		name: "Pintahan Festival",
+		season: "May · Annual celebration (often around May 22–24)",
+		description:
+			"Celebrated in Barangay Luna, Pintahan honors St. Isidore Labrador, the Pintados warriors, and sugarcane workers (obreros). Confirm this year's dates and program with local organizers.",
+		number: "03",
+		image: "/images/pintahan-festival.png",
+	},
+	{
+		name: "Batadan Festival",
+		season: "Community celebration · Check local calendar",
+		description:
+			"Celebrates the barangay's heritage, honoring St. Isidore Labrador (patron saint of farmers), the Pintados warriors, sugarcane workers (obreros), and artist Juan Luna through street parades, traditional dances, and cultural presentations.",
+		number: "04",
+		image: "/images/batadan-festival.png",
+	},
+	{
+		name: "Ughan Festival",
+		season: "Festival performance · Check local program",
+		description:
+			"Competing tribes perform to loud traditional percussion with synchronized formations, props like wave panels, fish puppets, and fishing nets, and choreography depicting fishing, harvesting, and community life.",
+		number: "05",
+		image: "/images/ughan-festival.png",
+	},
+	{
+		name: "Basyahanay Festival",
+		season: "June 23–24 · Annual celebration",
+		description:
+			"A local celebration in Barangay Zone 6, Cadiz City, tied to water-dousing traditions (basaan/basyahanay) and local devotion. Highlights include street and arena dance competitions among purok-based tribes, the Basyahanay Queen coronation, and community festivities along local routes and covered court venues.",
+		number: "06",
+		image: "/images/basyahanay-festival.png",
 	},
 ];
