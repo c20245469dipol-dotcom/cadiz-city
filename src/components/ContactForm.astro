@@ -1,27 +1,39 @@
-<form class="contact-form" action="#" onsubmit="return false">
+<form class="contact-form" id="contact-form">
 	<label>
 		<span>Name</span>
-		<input type="text" name="name" placeholder="Your name" />
+		<input type="text" name="name" placeholder="Your name" required />
 	</label>
 	<label>
 		<span>Email</span>
-		<input type="email" name="email" placeholder="you@example.com" />
+		<input type="email" name="email" placeholder="you@example.com" required />
 	</label>
 	<label>
 		<span>Message</span>
-		<textarea name="message" rows="5" placeholder="What would you like to know?"></textarea>
+		<textarea name="message" rows="5" placeholder="What would you like to know?" required></textarea>
 	</label>
 	<button type="submit">Send message <span aria-hidden="true">→</span></button>
+	<p class="form-status" aria-live="polite"></p>
 </form>
+
+<script>
+	const form = document.querySelector("#contact-form") as HTMLFormElement | null;
+	form?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const status = form.querySelector(".form-status");
+		if (status) status.textContent = "Thanks. This preview form is ready for your inquiry.";
+		form.reset();
+	});
+</script>
 
 <style>
 	.contact-form { display: grid; gap: 16px; padding: 28px; background: var(--white); }
 	label { display: grid; gap: 8px; }
 	label span { color: var(--midnight); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-	input, textarea { width: 100%; border: 1px solid #cbd7d3; border-radius: 0; background: #fbfcfb; color: var(--midnight); font: inherit; font-size: 11px; outline: none; }
+	input, textarea { width: 100%; border: 1px solid var(--muted); border-radius: 0; background: var(--seafoam); color: var(--midnight); font: inherit; font-size: 11px; outline: none; }
 	input { height: 42px; padding: 0 12px; }
 	textarea { resize: vertical; padding: 12px; }
 	input:focus, textarea:focus { border-color: var(--cerulean); }
 	button { width: fit-content; min-height: 42px; border: 0; padding: 0 16px; background: var(--midnight); color: var(--white); font-size: 10px; font-weight: 700; cursor: pointer; }
 	button span { margin-left: 14px; color: var(--ochre); }
+	.form-status { min-height: 16px; margin: 0; color: var(--cerulean); font-size: 9px; }
 </style>

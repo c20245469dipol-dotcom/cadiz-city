@@ -1,0 +1,44 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	description: string;
+	backgroundImage?: string;
+}
+
+const { eyebrow, title, description, backgroundImage } = Astro.props;
+---
+
+<section
+	class="page-header"
+	style={backgroundImage ? `--page-header-image: url(${backgroundImage})` : undefined}
+>
+	<div class="wrap page-header-inner">
+		<p class="page-eyebrow"><span></span>{eyebrow}</p>
+		<h1>{title}</h1>
+		<p class="page-description">{description}</p>
+	</div>
+</section>
+
+<style>
+	.page-header {
+		min-height: 330px;
+		display: flex;
+		align-items: center;
+		background:
+			linear-gradient(120deg, rgba(16,45,58,.92), rgba(35,123,145,.78)),
+			var(--page-header-image, none);
+		background-position: center;
+		background-size: cover;
+		color: var(--white);
+	}
+	.page-header-inner { padding-top: 35px; }
+	.page-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; color: rgba(255,255,255,.78); font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+	.page-eyebrow span { width: 28px; height: 1px; background: var(--ochre); }
+	h1 { max-width: 760px; margin: 0 0 18px; font-family: var(--serif); font-size: clamp(46px, 7vw, 82px); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
+	.page-description { max-width: 560px; margin: 0; color: rgba(255,255,255,.78); font-size: 12px; line-height: 1.8; }
+	@media (max-width: 560px) {
+		.page-header { min-height: 300px; }
+		.page-header-inner { padding-top: 20px; }
+	}
+</style>

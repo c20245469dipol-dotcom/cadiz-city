@@ -2,11 +2,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+	/* 60 / 30 / 10 palette: Seafoam Mist / Midnight Blue / Cerulean + Ochre */
+	--color-seafoam: #cadcde;
 	--color-midnight: #102d3a;
-	--color-seafoam: #e7f1ed;
 	--color-cerulean: #237b91;
 	--color-ochre: #d49a4b;
-	--color-canvas: #fffefa;
+	--color-canvas: #cadcde;
 	--color-ink: #102d3a;
 	--color-muted: #78868a;
 	--font-sans: "DM Sans", Arial, sans-serif;
@@ -26,6 +27,7 @@
 
 :root {
 	--midnight: var(--color-midnight);
+	--navy: #102d3a;
 	--seafoam: var(--color-seafoam);
 	--cerulean: var(--color-cerulean);
 	--ochre: var(--color-ochre);
@@ -61,8 +63,15 @@ a { color: inherit; text-decoration: none; }
 .site-header nav a[aria-current="page"]::after { position: absolute; right: 0; bottom: 19px; left: 0; height: 1px; background: var(--ochre); content: ""; }
 .header-cta { display: inline-flex; align-items: center; gap: 15px; color: var(--midnight); font-size: 10px; font-weight: 700; }
 .header-cta span { color: var(--cerulean); font-size: 15px; }
+.theme-toggle { display: grid; width: 34px; height: 34px; margin-right: 18px; place-items: center; border: 1px solid #dce5e1; border-radius: 50%; background: transparent; color: var(--midnight); cursor: pointer; }
+.theme-toggle:hover { border-color: var(--cerulean); }
+.theme-icon { font-size: 15px; line-height: 1; }
 
-.site-footer { padding: 50px 0 20px; background: var(--midnight); color: white; }
+.dark .site-header { border-bottom: 1px solid rgba(255,255,255,.08); }
+.dark .site-header nav a { color: var(--muted); }
+.dark .theme-toggle { border-color: rgba(233,242,240,.24); }
+
+.site-footer { padding: 50px 0 20px; background: var(--navy); color: white; }
 .footer-top { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; padding-bottom: 38px; }
 .footer-brand .brand-mark, .footer-brand .brand-name { color: white; }
 .footer-brand .brand-name small { color: rgba(255,255,255,.55); }
@@ -77,6 +86,7 @@ a { color: inherit; text-decoration: none; }
 	.site-header { height: auto; min-height: 72px; }
 	.header-inner { flex-wrap: wrap; padding-top: 15px; }
 	.header-cta { display: none; }
+	.theme-toggle { margin: 0 0 0 auto; }
 	.site-header nav { order: 2; width: 100%; gap: 24px; margin: 0; overflow-x: auto; }
 	.site-header nav a { flex-shrink: 0; padding: 15px 0 13px; font-size: 9px; }
 	.site-header nav a[aria-current="page"]::after { bottom: 7px; }

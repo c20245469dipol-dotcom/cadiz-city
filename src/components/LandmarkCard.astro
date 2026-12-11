@@ -1,0 +1,43 @@
+---
+interface Props {
+	place: {
+		name: string;
+		category: string;
+		description: string;
+		number: string;
+		image?: string;
+	};
+}
+
+const { place } = Astro.props;
+---
+
+<article class="landmark-card">
+	<div class="landmark-art" aria-hidden="true">
+		{place.image && <img class="landmark-image" src={place.image} alt="" />}
+		<span class="landmark-number">{place.number}</span>
+	</div>
+	<div class="landmark-details">
+		<p class="landmark-category">{place.category}</p>
+		<h2>{place.name}</h2>
+		<p class="landmark-description">{place.description}</p>
+		<a href="/visit" class="landmark-link">Plan a visit <span aria-hidden="true">→</span></a>
+	</div>
+</article>
+
+<style>
+	.landmark-card { background: var(--seafoam); }
+	.landmark-art { position: relative; height: 215px; background: linear-gradient(135deg, var(--cerulean), var(--navy)); }
+	.landmark-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+	.landmark-number { position: absolute; top: 14px; left: 15px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--white); color: var(--midnight); font-size: 9px; font-weight: 700; }
+	.landmark-details { padding: 22px 22px 20px; }
+	.landmark-category { margin: 0 0 9px; color: var(--cerulean); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+	.landmark-details h2 { min-height: 58px; margin: 0 0 9px; color: var(--midnight); font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
+	.landmark-description { min-height: 62px; margin: 0 0 17px; color: var(--muted); font-size: 10px; line-height: 1.75; }
+	.landmark-link { display: inline-flex; align-items: center; gap: 12px; color: var(--midnight); font-size: 10px; font-weight: 700; }
+	.landmark-link span { color: var(--ochre); font-size: 15px; }
+	@media (max-width: 560px) {
+		.landmark-art { height: 230px; }
+		.landmark-details h2, .landmark-description { min-height: 0; }
+	}
+</style>

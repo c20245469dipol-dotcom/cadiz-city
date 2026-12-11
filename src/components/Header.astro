@@ -19,6 +19,27 @@ const navItems = [
 				<a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
 			))}
 		</nav>
+		<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+			<span class="theme-icon" aria-hidden="true">◐</span>
+		</button>
 		<a class="header-cta" href="/visit">Start planning <span aria-hidden="true">↗</span></a>
 	</div>
 </header>
+
+<script>
+	const toggle = document.querySelector(".theme-toggle");
+	const icon = document.querySelector(".theme-icon");
+
+	const updateToggle = () => {
+		const isDark = document.documentElement.classList.contains("dark");
+		toggle?.setAttribute("aria-pressed", String(isDark));
+		if (icon) icon.textContent = isDark ? "☀" : "◐";
+	};
+
+	updateToggle();
+	toggle?.addEventListener("click", () => {
+		const isDark = document.documentElement.classList.toggle("dark");
+		localStorage.setItem("cadiz-theme", isDark ? "dark" : "light");
+		updateToggle();
+	});
+</script>

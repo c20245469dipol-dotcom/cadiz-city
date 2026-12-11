@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import { festivals } from "../data/destination";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { festivals } from "../data/destination.js";
 ---
 
 <BaseLayout
@@ -9,35 +11,24 @@ import { festivals } from "../data/destination";
 	description="Get to know the Dinagsa Festival, Pahanungod, and cultural life in Cadiz City. Check locally for this year's event schedule."
 >
 	<main>
-		<PageHero
+		<PageHeader
 			eyebrow="A city that comes together"
 			title="Feel the rhythm of Dinagsa."
 			description="A celebration of devotion, movement, and community spirit — with a calendar that comes alive when the city gathers."
 		/>
-		<section class="festival-section section">
-			<div class="wrap">
+		<Section kicker="Keep this date in mind" number="01" className="festival-section">
 				<div class="festival-intro">
 					<div>
-						<div class="section-kicker"><span>01</span><span class="kicker-rule"></span><span>Keep this date in mind</span></div>
 						<h2>Calendar of<br /><em>good energy.</em></h2>
 					</div>
 					<p>Dinagsa is Cadiz's best-known annual festival, traditionally celebrated in January. Dates and event details may change from year to year; confirm the official program before you make plans.</p>
 				</div>
 				<div class="event-list">
 					{festivals.map((event) => (
-						<article class="event-row">
-							<span class="event-number">{event.number}</span>
-							<div class="event-title">
-								<p>{event.season}</p>
-								<h3>{event.name}</h3>
-							</div>
-							<p class="event-description">{event.description}</p>
-							<span class="event-mark" aria-hidden="true">↗</span>
-						</article>
+						<FestivalCard event={event} />
 					))}
 				</div>
-			</div>
-		</section>
+		</Section>
 		<section class="etiquette">
 			<div class="wrap etiquette-grid">
 				<div>
@@ -70,13 +61,15 @@ import { festivals } from "../data/destination";
 	.kicker-rule { width: 30px; height: 1px; background: #b6c4c0; }
 	.festival-intro h2 { margin: 23px 0 0; color: var(--midnight); font-family: var(--serif); font-size: clamp(44px, 6vw, 68px); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
 	.festival-intro h2 em { color: var(--cerulean); font-weight: 400; }
-	.festival-intro > p { margin: 0 0 5px; color: #6b797e; font-size: 12px; line-height: 1.9; }
+	.festival-intro > p { margin: 0 0 5px; color: var(--muted); font-size: 12px; line-height: 1.9; }
 	.event-list { border-top: 1px solid #dce5e1; }
 	.event-row { display: grid; grid-template-columns: 55px 1.1fr 1fr 28px; align-items: center; gap: 22px; min-height: 130px; border-bottom: 1px solid #dce5e1; }
+	.event-row:has(.event-image) { grid-template-columns: 55px 180px 1.1fr 1fr 28px; }
+	.event-image { width: 180px; height: 96px; object-fit: cover; object-position: center; }
 	.event-number { color: var(--cerulean); font-size: 10px; letter-spacing: .1em; }
 	.event-title p { margin: 0 0 8px; color: #839094; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 	.event-title h3 { margin: 0; color: var(--midnight); font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -.02em; }
-	.event-description { margin: 0; color: #6f7c80; font-size: 10px; line-height: 1.8; }
+	.event-description { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
 	.event-mark { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #dce5e1; border-radius: 50%; color: var(--ochre); font-size: 13px; }
 	.etiquette { padding: 86px 0; background: var(--seafoam); }
 	.etiquette-grid { display: grid; grid-template-columns: .85fr 1fr; gap: 12%; }
@@ -87,8 +80,8 @@ import { festivals } from "../data/destination";
 	.tips article:first-child { padding-top: 0; }
 	.tips article > span { padding-top: 3px; color: var(--ochre); font-size: 10px; font-weight: 700; }
 	.tips h3 { margin: 0 0 6px; color: var(--midnight); font-family: var(--serif); font-size: 19px; font-weight: 400; }
-	.tips p { max-width: 430px; margin: 0; color: #617175; font-size: 10px; line-height: 1.75; }
-	.calendar-cta { padding: 66px 0; background: var(--midnight); color: white; }
+	.tips p { max-width: 430px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.75; }
+	.calendar-cta { padding: 66px 0; background: var(--navy); color: white; }
 	.cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 	.cta-inner h2 { margin: 15px 0 0; color: white; font-family: var(--serif); font-size: clamp(36px, 4vw, 48px); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
 	.cta-link { display: inline-flex; align-items: center; gap: 24px; border-bottom: 1px solid rgba(255,255,255,.35); padding: 12px 0; color: white; font-size: 11px; }

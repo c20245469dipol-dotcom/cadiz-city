@@ -1,0 +1,41 @@
+---
+interface Props {
+	event: {
+		name: string;
+		season: string;
+		description: string;
+		number: string;
+		image?: string;
+	};
+}
+
+const { event } = Astro.props;
+---
+
+<article class="event-row" class:list={{ "has-image": event.image }}>
+	<span class="event-number">{event.number}</span>
+	{event.image && <img class="event-image" src={event.image} alt={event.name} />}
+	<div class="event-title">
+		<p>{event.season}</p>
+		<h3>{event.name}</h3>
+	</div>
+	<p class="event-description">{event.description}</p>
+	<a class="event-mark" href="/visit" aria-label={`Plan a visit for ${event.name}`}>↗</a>
+</article>
+
+<style>
+	.event-row { display: grid; grid-template-columns: 55px 1.1fr 1fr 28px; align-items: center; gap: 22px; min-height: 130px; border-bottom: 1px solid #dce5e1; }
+	.event-row.has-image { grid-template-columns: 55px 180px 1.1fr 1fr 28px; }
+	.event-image { width: 180px; height: 96px; object-fit: cover; object-position: center; }
+	.event-number { color: var(--cerulean); font-size: 10px; letter-spacing: .1em; }
+	.event-title p { margin: 0 0 8px; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+	.event-title h3 { margin: 0; color: var(--midnight); font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -.02em; }
+	.event-description { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+	.event-mark { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #dce5e1; border-radius: 50%; color: var(--ochre); font-size: 13px; }
+	.event-mark:hover, .event-mark:focus-visible { border-color: var(--cerulean); background: var(--cerulean); color: var(--white); outline: none; }
+	@media (max-width: 700px) {
+		.event-row, .event-row.has-image { grid-template-columns: 28px 1fr 24px; gap: 12px; padding: 20px 0; }
+		.event-image { grid-column: 2 / -1; width: 100%; height: 180px; }
+		.event-description { grid-column: 2 / -1; }
+	}
+</style>

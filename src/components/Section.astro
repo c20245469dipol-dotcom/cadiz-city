@@ -1,0 +1,27 @@
+---
+interface Props {
+	kicker: string;
+	number?: string;
+	className?: string;
+}
+
+const { kicker, number = "01", className = "" } = Astro.props;
+---
+
+<section class:list={["site-section", className]}>
+	<div class="wrap">
+		<div class="section-kicker">
+			<span>{number}</span>
+			<span class="kicker-rule"></span>
+			<span>{kicker}</span>
+		</div>
+		<slot />
+	</div>
+</section>
+
+<style>
+	.site-section { padding: 66px 0 100px; }
+	.section-kicker { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+	.section-kicker > span:first-child { color: var(--cerulean); }
+	.kicker-rule { width: 30px; height: 1px; background: #b6c4c0; }
+</style>

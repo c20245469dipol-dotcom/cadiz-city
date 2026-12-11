@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { landmarks, festivals } from "../data/destination";
+import { landmarks, festivals } from "../data/destination.js";
 
 const highlights = [
 	{ name: landmarks[0].name, type: "Island escape", image: landmarks[0].image },
-	{ name: festivals[0].name, type: "Cultural celebration" },
-	{ name: landmarks[1].name, type: "Coastal heritage" },
+	{ name: festivals[0].name, type: "Cultural celebration", image: festivals[0].image },
+	{ name: landmarks[1].name, type: "Coastal heritage", image: landmarks[1].image },
 ];
 ---
 
@@ -18,8 +18,8 @@ const highlights = [
 			<div class="hero-shade" aria-hidden="true"></div>
 			<div class="hero-content wrap">
 				<p class="eyebrow hero-eyebrow"><span></span> Negros Occidental · Philippines</p>
-				<h1>Where the sea<br />keeps its stories.</h1>
-				<p class="hero-copy">Meet Cadiz City — a coastline of island escapes, living heritage, and the joyful rhythm of Dinagsa.</p>
+				<h1>Welcome to<br />Cadiz City</h1>
+				<p class="hero-copy">Cadiz has promoted itself as the "Gateway and Premier Center of Agro-Fishery Resources of Negros Occidental," citing its coastal location, agricultural land, and marine resources.</p>
 				<a class="button button-light" href="/visit">Plan your visit <span aria-hidden="true">↗</span></a>
 				<div class="hero-note"><span class="note-line"></span><span>City of Whales &amp; Dinagsa</span></div>
 			</div>
@@ -80,7 +80,7 @@ const highlights = [
 </BaseLayout>
 
 <style>
-	.hero { min-height: min(790px, calc(100svh - 76px)); position: relative; display: flex; align-items: center; overflow: hidden; color: var(--white); background: linear-gradient(120deg, #102d3a 0%, #174e60 62%, #237b91 100%); }
+	.hero { min-height: min(790px, calc(100svh - 76px)); position: relative; display: flex; align-items: center; overflow: hidden; color: var(--white); background: linear-gradient(120deg, rgba(16,45,58,.94) 0%, rgba(23,78,96,.82) 62%, rgba(35,123,145,.72) 100%), url("/images/cadiz-city-banner.png"); background-position: center; background-size: cover; }
 	.hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 84% 22%, rgba(231,241,237,.11), transparent 38%); }
 	.hero-content { position: relative; z-index: 1; padding-top: 40px; }
 	.eyebrow { margin: 0; color: var(--ochre); font-size: 11px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
@@ -103,7 +103,7 @@ const highlights = [
 	.intro-grid { display: grid; grid-template-columns: 1.05fr .75fr; gap: 10%; align-items: end; margin-top: 35px; }
 	h2 { margin: 0; color: var(--midnight); font-family: var(--serif); font-size: clamp(42px, 6vw, 70px); font-weight: 400; letter-spacing: -.045em; line-height: 1.03; }
 	h2 em { color: var(--cerulean); font-weight: 400; }
-	.intro-copy p { margin: 0 0 22px; color: #53636b; font-size: 14px; line-height: 1.9; }
+	.intro-copy p { margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.9; }
 	.text-link { display: inline-flex; align-items: center; gap: 15px; color: var(--midnight); font-size: 11px; font-weight: 700; letter-spacing: .03em; }
 	.text-link span { color: var(--cerulean); font-size: 17px; transition: transform .2s ease; }
 	.text-link:hover span { transform: translateX(4px); }
@@ -116,14 +116,15 @@ const highlights = [
 	.highlight-card-1 { background-image: linear-gradient(180deg, rgba(16,45,58,.08), rgba(16,45,58,.82)), var(--card-image); background-position: center; background-size: cover; }
 	.highlight-card-2 { margin-top: 42px; }
 	.highlight-card-3 { margin-top: 84px; }
-	.highlight-card-2 { background: linear-gradient(145deg, #8b6232, #102d3a 76%); }
-	.highlight-card-3 { background: linear-gradient(145deg, #236477, #102d3a 76%); }
+	.highlight-card-2 { background-image: linear-gradient(180deg, rgba(16,45,58,.08), rgba(16,45,58,.82)), var(--card-image); background-position: center; background-size: cover; }
+	.highlight-card-3 { background-image: linear-gradient(180deg, rgba(16,45,58,.08), rgba(16,45,58,.82)), var(--card-image); background-position: center; background-size: cover; }
 	.card-number { position: absolute; top: 20px; left: 22px; font-size: 10px; letter-spacing: .15em; }
 	.highlight-info { position: absolute; right: 22px; bottom: 24px; left: 22px; }
 	.card-type { color: #d1e6e1; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 	.highlight-info h3 { margin: 10px 0 0; font-family: var(--serif); font-size: 30px; font-weight: 400; letter-spacing: -.025em; }
 	.card-arrow { position: absolute; right: 0; bottom: 0; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 15px; }
-	.explore-banner { padding: 92px 0; background: var(--midnight); color: white; }
+	.highlight-card:hover .card-arrow, .highlight-card:focus-visible .card-arrow { border-color: var(--ochre); background: var(--ochre); color: var(--midnight); }
+	.explore-banner { padding: 92px 0; background: var(--navy); color: white; }
 	.explore-inner { display: grid; grid-template-columns: 1fr 1.2fr .8fr; align-items: center; gap: 30px; }
 	.explore-inner h2 { color: white; font-size: clamp(38px, 5vw, 58px); }
 	.explore-inner h2 em { color: var(--seafoam); }

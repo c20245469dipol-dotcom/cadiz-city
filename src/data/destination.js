@@ -27,7 +27,7 @@ export const landmarks = [
 		name: "Cadiz City Park",
 		category: "City life",
 		description:
-			"A relaxed place to stretch your legs, take in the neighborhood, and enjoy an easy afternoon outdoors.",
+			"Originally known as Gustilo Park, the old park featured working fountains with koi and carp, a large cactus tree, a children's playground (designed by Architect Luis Reboton with animal statues and Disney murals), a whale statue, and soccer/skating areas.",
 		number: "04",
 		image: "/images/cadiz-city-park.png",
 	},
@@ -40,6 +40,7 @@ export const festivals = [
 		description:
 			"Cadiz's signature celebration fills the city with color, music, street dancing, and devotion. The exact dates and program vary each year.",
 		number: "01",
+		image: "/images/dinagsa-festival.png",
 	},
 	{
 		name: "Pahanungod",
@@ -47,19 +48,5 @@ export const festivals = [
 		description:
 			"A community-centered celebration associated with Cadiz's cultural life. Ask the local tourism office for this year's schedule and activities.",
 		number: "02",
-	},
-	{
-		name: "Dinagsa Street Dance",
-		season: "During Dinagsa Festival",
-		description:
-			"Feel the rhythm from the sidelines as performers bring the city's festival spirit into the streets. Arrive early and leave space for the procession.",
-		number: "03",
-	},
-	{
-		name: "Dinagsa Fluvial Procession",
-		season: "During Dinagsa Festival",
-		description:
-			"A coastal moment in the festival program that reflects Cadiz's close relationship with the sea. Confirm route and viewing areas before you go.",
-		number: "04",
 	},
 ];
