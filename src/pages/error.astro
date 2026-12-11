@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Message not sent | Discover Cadiz City"
+	description="We could not send your message. Please try again."
+>
+	<main class="error-page">
+		<section class="error-card" role="alert">
+			<p class="error-eyebrow">Message not sent</p>
+			<h1>Something went wrong.</h1>
+			<p class="error-copy">
+				Your message could not be delivered. Please try again in a moment. If the problem continues,
+				the contact email service may need to be configured.
+			</p>
+			<a href="/visit#contact" class="retry-link">Return to the contact form <span aria-hidden="true">→</span></a>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.error-page { display: grid; min-height: 60vh; place-items: center; padding: 64px 24px; background: var(--seafoam); }
+	.error-card { width: min(100%, 560px); padding: clamp(32px, 7vw, 64px); background: var(--white); }
+	.error-eyebrow { margin: 0 0 12px; color: var(--cerulean); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+	h1 { margin: 0; color: var(--midnight); font-family: var(--serif); font-size: clamp(42px, 7vw, 64px); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
+	.error-copy { margin: 18px 0 28px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+	.retry-link { display: inline-flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--cerulean); padding: 10px 0; color: var(--midnight); font-size: 11px; font-weight: 700; }
+	.retry-link span { color: var(--ochre); font-size: 16px; transition: transform .2s ease; }
+	.retry-link:hover span, .retry-link:focus-visible span { transform: translateX(4px); }
+	.retry-link:focus-visible { outline: 2px solid var(--cerulean); outline-offset: 4px; }
+	@media (prefers-reduced-motion: reduce) {
+		.retry-link span { transition: none; }
+	}
+</style>

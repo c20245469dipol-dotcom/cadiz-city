@@ -50,7 +50,7 @@ Astro serves the site at `http://localhost:4321` by default.
 | `/` | Discover Cadiz City |
 | `/landmarks` | Landmarks and nature |
 | `/festivals` | Festivals and cultural calendar |
-| `/visit` | Visitor information and contact form preview |
+| `/visit` | Visitor information and contact form |
 
 ## Project structure
 
@@ -68,7 +68,7 @@ src/
 
 ## Deployment
 
-The production site is hosted on Vercel at [cadiz-city.vercel.app](https://cadiz-city.vercel.app). Push changes to the Vercel-connected repository branch to trigger deployment. Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in the Vercel project's environment variables to enable contact email delivery. `RESEND_FROM_EMAIL` is optional and defaults to Resend's onboarding sender.
+The production site is hosted on Vercel at [cadiz-city.vercel.app](https://cadiz-city.vercel.app). Push changes to the Vercel-connected repository branch to trigger deployment. Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in the Vercel project's environment variables to enable contact email delivery. `RESEND_FROM_EMAIL` is optional and defaults to Resend's onboarding sender; for production, configure a sender address on a domain verified with Resend. After changing environment variables, redeploy the site.
 
 ## Verification
 
