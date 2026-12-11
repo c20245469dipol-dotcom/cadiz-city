@@ -1,43 +1,77 @@
-# Astro Starter Kit: Minimal
+# Cadiz City Visitor Guide
+
+A responsive visitor guide to Cadiz City, Negros Occidental, featuring local landmarks, festivals, and practical trip-planning information.
+
+## Links
+
+- **Live site:** [cadiz-city.vercel.app](https://cadiz-city.vercel.app)
+- **Source repository:** [c20245469dipol-dotcom/cadiz-city](https://github.com/c20245469dipol-dotcom/cadiz-city)
+
+## Features
+
+- Home, landmarks, festivals, and visit-planning pages.
+- Data-driven landmark and festival listings with local images.
+- Persistent light/dark theme toggle, initialized from the saved preference or system theme.
+- GSAP entrance timelines and `.reveal` scroll animations using ScrollTrigger.
+- Scroll-linked progress bar.
+- Responsive layouts and reduced-motion handling.
+- Contact form UI preview; it does not send or store submissions.
+
+## Tech stack
+
+- Astro 7
+- GSAP 3 with ScrollTrigger
+- Tailwind CSS 4
+- Node.js `>=22.23.4`
+
+## Run locally
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Astro serves the site at `http://localhost:4321` by default.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run astro -- --help` | Show Astro CLI help |
+
+## Routes
+
+| Path | Page |
+| --- | --- |
+| `/` | Discover Cadiz City |
+| `/landmarks` | Landmarks and nature |
+| `/festivals` | Festivals and cultural calendar |
+| `/visit` | Visitor information and contact form preview |
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/
+  images/                 Site photography and other public assets
+src/
+  components/             Shared cards, page headers, layout components, and form
+  data/destination.js     Landmark and festival content
+  layouts/BaseLayout.astro
+  pages/                  Astro route pages
+  scripts/animations.js   GSAP timelines, ScrollTrigger reveals, and progress bar
+  styles/global.css       Theme tokens, shared layout, and dark mode
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Deployment
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The production site is hosted on Vercel at [cadiz-city.vercel.app](https://cadiz-city.vercel.app). Push changes to the Vercel-connected repository branch to trigger deployment.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Verification
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- A recent `npm run build` is blocked by the non-prerendered `/api/contact` endpoint, which needs a deployment adapter; the scroll animation change is not the cause.
+- Live smoke checks returned HTTP 200 for `/`, `/landmarks`, `/festivals`, and `/visit`.
+- Dark mode persisted when navigating from the home page to `/landmarks`.
+- The Vercel deployment has not yet been updated with the latest local scroll-progress fix. Deploy the current workspace before checking the scrub bar on the live site; reduced-motion mode no longer disables the scroll-linked bar.

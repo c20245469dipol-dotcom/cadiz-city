@@ -12,7 +12,7 @@ interface Props {
 const { place } = Astro.props;
 ---
 
-<article class="landmark-card">
+<article class="landmark-card reveal">
 	<div class="landmark-art" aria-hidden="true">
 		{place.image && <img class="landmark-image" src={place.image} alt="" />}
 		<span class="landmark-number">{place.number}</span>
@@ -26,15 +26,20 @@ const { place } = Astro.props;
 </article>
 
 <style>
-	.landmark-card { background: var(--seafoam); }
-	.landmark-art { position: relative; height: 215px; background: linear-gradient(135deg, var(--cerulean), var(--navy)); }
-	.landmark-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+	.landmark-card { background: var(--seafoam); transition: transform .25s ease, box-shadow .25s ease; }
+	.landmark-card:hover, .landmark-card:focus-within { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(16,45,58,.16); }
+	.landmark-art { position: relative; height: 215px; overflow: hidden; background: linear-gradient(135deg, var(--cerulean), var(--navy)); }
+	.landmark-image { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .35s ease; }
+	.landmark-card:hover .landmark-image, .landmark-card:focus-within .landmark-image { transform: scale(1.05); }
 	.landmark-number { position: absolute; top: 14px; left: 15px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--white); color: var(--midnight); font-size: 9px; font-weight: 700; }
 	.landmark-details { padding: 22px 22px 20px; }
 	.landmark-category { margin: 0 0 9px; color: var(--cerulean); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 	.landmark-details h2 { min-height: 58px; margin: 0 0 9px; color: var(--midnight); font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
 	.landmark-description { min-height: 62px; margin: 0 0 17px; color: var(--muted); font-size: 10px; line-height: 1.75; }
 	.landmark-link { display: inline-flex; align-items: center; gap: 12px; color: var(--midnight); font-size: 10px; font-weight: 700; }
+	.landmark-link:focus-visible { outline: 2px solid var(--cerulean); outline-offset: 4px; }
+	.landmark-link span { transition: transform .2s ease; }
+	.landmark-link:hover span, .landmark-link:focus-visible span { transform: translateX(4px); }
 	.landmark-link span { color: var(--ochre); font-size: 15px; }
 	@media (max-width: 560px) {
 		.landmark-art { height: 230px; }

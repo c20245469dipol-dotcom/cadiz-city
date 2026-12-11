@@ -28,7 +28,7 @@ const highlights = [
 
 		<section class="intro section wrap">
 			<div class="section-kicker"><span>01</span><span class="kicker-rule"></span><span>Get to know Cadiz</span></div>
-			<div class="intro-grid">
+			<div class="intro-grid reveal">
 				<h2>A little salt air.<br /><em>A lot of soul.</em></h2>
 				<div class="intro-copy">
 					<p>On the northern coast of Negros Occidental, Cadiz City invites you to slow down and look closer. Find clear water and island days, traces of a coastal past, and a community that comes together in color every Dinagsa season.</p>
@@ -39,7 +39,7 @@ const highlights = [
 
 		<section class="highlights section">
 			<div class="wrap">
-				<div class="section-heading">
+				<div class="section-heading reveal">
 					<div>
 						<div class="section-kicker"><span>02</span><span class="kicker-rule"></span><span>Made for exploring</span></div>
 						<h2>Find your kind<br />of <em>Cadiz day.</em></h2>
@@ -49,7 +49,7 @@ const highlights = [
 				<div class="highlight-grid">
 					{highlights.map((item, index) => (
 						<a
-							class:list={["highlight-card", `highlight-card-${index + 1}`]}
+							class:list={["highlight-card", "reveal", `highlight-card-${index + 1}`]}
 							href={index === 1 ? "/festivals" : "/landmarks"}
 							style={item.image ? `--card-image: url(${item.image})` : undefined}
 						>
@@ -112,7 +112,9 @@ const highlights = [
 	.section-heading h2 { margin-top: 24px; }
 	.section-heading > .text-link { margin-bottom: 8px; }
 	.highlight-grid { display: grid; grid-template-columns: 1.17fr 1fr 1fr; gap: 16px; }
-	.highlight-card { position: relative; min-height: 390px; overflow: hidden; background: linear-gradient(145deg, #237b91, #102d3a 76%); color: white; }
+	.highlight-card { position: relative; min-height: 390px; overflow: hidden; background: linear-gradient(145deg, #237b91, #102d3a 76%); color: white; transition: transform .25s ease, box-shadow .25s ease; }
+	.highlight-card:hover, .highlight-card:focus-visible { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(16,45,58,.22); }
+	.highlight-card:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
 	.highlight-card-1 { background-image: linear-gradient(180deg, rgba(16,45,58,.08), rgba(16,45,58,.82)), var(--card-image); background-position: center; background-size: cover; }
 	.highlight-card-2 { margin-top: 42px; }
 	.highlight-card-3 { margin-top: 84px; }
@@ -122,8 +124,9 @@ const highlights = [
 	.highlight-info { position: absolute; right: 22px; bottom: 24px; left: 22px; }
 	.card-type { color: #d1e6e1; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 	.highlight-info h3 { margin: 10px 0 0; font-family: var(--serif); font-size: 30px; font-weight: 400; letter-spacing: -.025em; }
-	.card-arrow { position: absolute; right: 0; bottom: 0; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 15px; }
+	.card-arrow { position: absolute; right: 0; bottom: 0; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 15px; transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease; }
 	.highlight-card:hover .card-arrow, .highlight-card:focus-visible .card-arrow { border-color: var(--ochre); background: var(--ochre); color: var(--midnight); }
+	.highlight-card:hover .card-arrow, .highlight-card:focus-visible .card-arrow { transform: translate(2px, -2px); }
 	.explore-banner { padding: 92px 0; background: var(--navy); color: white; }
 	.explore-inner { display: grid; grid-template-columns: 1fr 1.2fr .8fr; align-items: center; gap: 30px; }
 	.explore-inner h2 { color: white; font-size: clamp(38px, 5vw, 58px); }

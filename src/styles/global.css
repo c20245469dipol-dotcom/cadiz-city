@@ -5,11 +5,11 @@
 	/* 60 / 30 / 10 palette: Seafoam Mist / Midnight Blue / Cerulean + Ochre */
 	--color-seafoam: #cadcde;
 	--color-midnight: #102d3a;
-	--color-cerulean: #237b91;
+	--color-cerulean: #145a70;
 	--color-ochre: #d49a4b;
 	--color-canvas: #cadcde;
 	--color-ink: #102d3a;
-	--color-muted: #78868a;
+	--color-muted: #4b6065;
 	--font-sans: "DM Sans", Arial, sans-serif;
 	--font-serif: "DM Serif Display", Georgia, serif;
 }
@@ -49,6 +49,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; }
 a { color: inherit; text-decoration: none; }
 .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+.scroll-progress { position: fixed; z-index: 20; top: 0; right: 0; left: 0; height: 3px; transform: scaleX(0); transform-origin: left center; background: #d32f2f; pointer-events: none; }
 
 .site-header { position: relative; z-index: 5; height: 76px; background: var(--white); }
 .header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; }
@@ -70,6 +71,7 @@ a { color: inherit; text-decoration: none; }
 .dark .site-header { border-bottom: 1px solid rgba(255,255,255,.08); }
 .dark .site-header nav a { color: var(--muted); }
 .dark .theme-toggle { border-color: rgba(233,242,240,.24); }
+.dark .route-icon { color: var(--navy); }
 
 .site-footer { padding: 50px 0 20px; background: var(--navy); color: white; }
 .footer-top { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; padding-bottom: 38px; }
@@ -93,4 +95,14 @@ a { color: inherit; text-decoration: none; }
 	.footer-top { grid-template-columns: 1fr 1fr; gap: 25px; }
 	.footer-nav { grid-column: 1 / -1; justify-content: flex-start; }
 	.footer-bottom { gap: 12px; font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.highlight-card:hover, .highlight-card:focus-visible,
+	.landmark-card:hover, .landmark-card:focus-within,
+	.landmark-card:hover .landmark-image, .landmark-card:focus-within .landmark-image,
+	.card-arrow:hover, .card-arrow:focus-visible,
+	.event-mark:hover, .event-mark:focus-visible,
+	.button:hover { transform: none; }
 }
