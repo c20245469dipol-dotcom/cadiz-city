@@ -1,0 +1,32 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	description: string;
+}
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<section class="page-hero">
+	<div class="page-hero-shade"></div>
+	<div class="wrap page-hero-content">
+		<p class="eyebrow"><span></span>{eyebrow}</p>
+		<h1>{title}</h1>
+		<p class="page-hero-copy">{description}</p>
+	</div>
+</section>
+
+<style>
+	.page-hero { position: relative; display: flex; min-height: 355px; align-items: end; overflow: hidden; padding: 58px 0 52px; background: linear-gradient(115deg, var(--midnight), #1a4b5a); color: white; }
+	.page-hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 86% 28%, rgba(35,123,145,.34), transparent 44%); }
+	.page-hero-content { position: relative; }
+	.eyebrow { display: flex; align-items: center; gap: 11px; margin: 0; color: var(--ochre); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+	.eyebrow span { width: 24px; height: 1px; background: currentColor; }
+	h1 { max-width: 780px; margin: 18px 0 12px; font-family: var(--serif); font-size: clamp(48px, 7vw, 78px); font-weight: 400; letter-spacing: -.05em; line-height: .98; }
+	.page-hero-copy { max-width: 520px; margin: 0; color: rgba(255,255,255,.79); font-size: 13px; line-height: 1.8; }
+	@media (max-width: 760px) {
+		.page-hero { min-height: 320px; padding: 45px 0 38px; }
+		h1 { font-size: clamp(45px, 12vw, 66px); }
+	}
+</style>

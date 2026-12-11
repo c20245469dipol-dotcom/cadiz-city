@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { festivals } from "../data/destination";
+---
+
+<BaseLayout
+	title="Festivals & Cultural Calendar | Discover Cadiz City"
+	description="Get to know the Dinagsa Festival, Pahanungod, and cultural life in Cadiz City. Check locally for this year's event schedule."
+>
+	<main>
+		<PageHero
+			eyebrow="A city that comes together"
+			title="Feel the rhythm of Dinagsa."
+			description="A celebration of devotion, movement, and community spirit — with a calendar that comes alive when the city gathers."
+		/>
+		<section class="festival-section section">
+			<div class="wrap">
+				<div class="festival-intro">
+					<div>
+						<div class="section-kicker"><span>01</span><span class="kicker-rule"></span><span>Keep this date in mind</span></div>
+						<h2>Calendar of<br /><em>good energy.</em></h2>
+					</div>
+					<p>Dinagsa is Cadiz's best-known annual festival, traditionally celebrated in January. Dates and event details may change from year to year; confirm the official program before you make plans.</p>
+				</div>
+				<div class="event-list">
+					{festivals.map((event) => (
+						<article class="event-row">
+							<span class="event-number">{event.number}</span>
+							<div class="event-title">
+								<p>{event.season}</p>
+								<h3>{event.name}</h3>
+							</div>
+							<p class="event-description">{event.description}</p>
+							<span class="event-mark" aria-hidden="true">↗</span>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+		<section class="etiquette">
+			<div class="wrap etiquette-grid">
+				<div>
+					<p class="eyebrow">Be part of the good feeling</p>
+					<h2>Celebrate with<br /><em>care.</em></h2>
+				</div>
+				<div class="tips">
+					<article><span>01</span><div><h3>Give the parade room</h3><p>Stay behind barriers, follow marshals' directions, and keep procession routes clear.</p></div></article>
+					<article><span>02</span><div><h3>Dress for the day</h3><p>Choose comfortable, weather-ready clothing. Be respectful at religious and community events.</p></div></article>
+					<article><span>03</span><div><h3>Look after the city</h3><p>Use bins, bring a refillable water bottle, and keep noise and photography considerate.</p></div></article>
+					<article><span>04</span><div><h3>Plan with local updates</h3><p>Expect crowds and traffic changes. Confirm schedules, access, and transport with local organizers.</p></div></article>
+				</div>
+			</div>
+		</section>
+		<section class="calendar-cta">
+			<div class="wrap cta-inner">
+				<p class="eyebrow">The best plan is a flexible one</p>
+				<h2>Want the latest<br />festival details?</h2>
+				<a href="/visit" class="cta-link">Ask the visitor guide <span aria-hidden="true">↗</span></a>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.section { padding: 80px 0 100px; }
+	.festival-intro { display: grid; grid-template-columns: 1fr .65fr; align-items: end; gap: 10%; margin-bottom: 48px; }
+	.section-kicker { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+	.section-kicker > span:first-child { color: var(--cerulean); }
+	.kicker-rule { width: 30px; height: 1px; background: #b6c4c0; }
+	.festival-intro h2 { margin: 23px 0 0; color: var(--midnight); font-family: var(--serif); font-size: clamp(44px, 6vw, 68px); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
+	.festival-intro h2 em { color: var(--cerulean); font-weight: 400; }
+	.festival-intro > p { margin: 0 0 5px; color: #6b797e; font-size: 12px; line-height: 1.9; }
+	.event-list { border-top: 1px solid #dce5e1; }
+	.event-row { display: grid; grid-template-columns: 55px 1.1fr 1fr 28px; align-items: center; gap: 22px; min-height: 130px; border-bottom: 1px solid #dce5e1; }
+	.event-number { color: var(--cerulean); font-size: 10px; letter-spacing: .1em; }
+	.event-title p { margin: 0 0 8px; color: #839094; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+	.event-title h3 { margin: 0; color: var(--midnight); font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -.02em; }
+	.event-description { margin: 0; color: #6f7c80; font-size: 10px; line-height: 1.8; }
+	.event-mark { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #dce5e1; border-radius: 50%; color: var(--ochre); font-size: 13px; }
+	.etiquette { padding: 86px 0; background: var(--seafoam); }
+	.etiquette-grid { display: grid; grid-template-columns: .85fr 1fr; gap: 12%; }
+	.etiquette .eyebrow { color: var(--cerulean); }
+	.etiquette h2 { margin: 24px 0 0; color: var(--midnight); font-family: var(--serif); font-size: clamp(46px, 6vw, 68px); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
+	.etiquette h2 em { color: var(--cerulean); font-weight: 400; }
+	.tips article { display: grid; grid-template-columns: 32px 1fr; gap: 15px; padding: 16px 0; border-bottom: 1px solid rgba(16,45,58,.15); }
+	.tips article:first-child { padding-top: 0; }
+	.tips article > span { padding-top: 3px; color: var(--ochre); font-size: 10px; font-weight: 700; }
+	.tips h3 { margin: 0 0 6px; color: var(--midnight); font-family: var(--serif); font-size: 19px; font-weight: 400; }
+	.tips p { max-width: 430px; margin: 0; color: #617175; font-size: 10px; line-height: 1.75; }
+	.calendar-cta { padding: 66px 0; background: var(--midnight); color: white; }
+	.cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+	.cta-inner h2 { margin: 15px 0 0; color: white; font-family: var(--serif); font-size: clamp(36px, 4vw, 48px); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
+	.cta-link { display: inline-flex; align-items: center; gap: 24px; border-bottom: 1px solid rgba(255,255,255,.35); padding: 12px 0; color: white; font-size: 11px; }
+	.cta-link span { color: var(--ochre); font-size: 15px; }
+	@media (max-width: 700px) {
+		.section { padding: 60px 0 74px; }
+		.festival-intro, .etiquette-grid { grid-template-columns: 1fr; gap: 26px; }
+		.event-row { grid-template-columns: 28px 1fr 24px; gap: 12px; padding: 20px 0; }
+		.event-description { grid-column: 2 / -1; }
+		.cta-inner { align-items: flex-start; flex-direction: column; }
+	}
+</style>

@@ -1,0 +1,67 @@
+---
+---
+
+<form class="contact-form" id="visitor-form">
+	<div class="form-intro">
+		<p class="form-kicker">A note from you</p>
+		<h3>Let’s talk <em>Cadiz.</em></h3>
+		<p>Ask a question or share a thought to help us make your visit easier.</p>
+	</div>
+	<div class="field-row">
+		<label>
+			<span>Your name</span>
+			<input name="name" autocomplete="name" placeholder="How should we address you?" required />
+		</label>
+		<label>
+			<span>Email address</span>
+			<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+		</label>
+	</div>
+	<label>
+		<span>What can we help with?</span>
+		<select name="topic" required>
+			<option value="" selected disabled>Choose a topic</option>
+			<option>Getting to Cadiz</option>
+			<option>Places to visit</option>
+			<option>Festival information</option>
+			<option>Other question or feedback</option>
+		</select>
+	</label>
+	<label>
+		<span>Your message</span>
+		<textarea name="message" rows="4" placeholder="Tell us what you’d like to know..." required></textarea>
+	</label>
+	<div class="form-submit-row">
+		<button class="submit-button" type="submit">Prepare message <span aria-hidden="true">↗</span></button>
+		<p id="form-status" role="status" aria-live="polite">This form is a front-end demo and does not send your details.</p>
+	</div>
+</form>
+
+<style>
+	.contact-form { display: grid; gap: 19px; padding: clamp(24px, 4vw, 42px); background: white; }
+	.form-intro { margin-bottom: 3px; }
+	.form-kicker { margin: 0 0 12px; color: var(--cerulean); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+	.form-intro h3 { margin: 0 0 8px; color: var(--midnight); font-family: var(--serif); font-size: 36px; font-weight: 400; letter-spacing: -.03em; }
+	.form-intro h3 em { color: var(--cerulean); font-weight: 400; }
+	.form-intro > p:last-child { margin: 0; color: #6b797e; font-size: 12px; line-height: 1.7; }
+	.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+	label { display: grid; gap: 8px; color: #344b55; font-size: 10px; font-weight: 700; }
+	input, select, textarea { width: 100%; min-height: 46px; border: 1px solid #dce5e1; border-radius: 0; padding: 12px; background: #fffefa; color: var(--midnight); font: 400 11px var(--sans); }
+	textarea { resize: vertical; }
+	input::placeholder, textarea::placeholder { color: #9aa5a7; }
+	input:focus, select:focus, textarea:focus { outline: 2px solid rgba(35,123,145,.24); border-color: var(--cerulean); }
+	.form-submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+	.submit-button { display: inline-flex; min-height: 46px; align-items: center; gap: 22px; border: 0; padding: 0 17px; background: var(--midnight); color: white; cursor: pointer; font: 700 10px var(--sans); }
+	.submit-button span { color: var(--ochre); font-size: 15px; }
+	#form-status { margin: 0; color: #78868a; font-size: 9px; line-height: 1.5; }
+	@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>("#visitor-form");
+	form?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const status = document.querySelector<HTMLElement>("#form-status");
+		if (status) status.textContent = "Thanks for your message. This demo form is not connected to a tourism desk yet.";
+	});
+</script>

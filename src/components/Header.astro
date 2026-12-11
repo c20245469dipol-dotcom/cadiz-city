@@ -1,0 +1,24 @@
+---
+const path = Astro.url.pathname;
+const navItems = [
+	{ href: "/", label: "Discover" },
+	{ href: "/landmarks", label: "Landmarks" },
+	{ href: "/festivals", label: "Festivals" },
+	{ href: "/visit", label: "Plan your visit" },
+];
+---
+
+<header class="site-header">
+	<div class="header-inner wrap">
+		<a class="brand" href="/" aria-label="Cadiz City home">
+			<span class="brand-mark" aria-hidden="true">C<span>.</span></span>
+			<span class="brand-name">CADIZ CITY<small>NEGROS OCCIDENTAL</small></span>
+		</a>
+		<nav aria-label="Main navigation">
+			{navItems.map((item) => (
+				<a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
+			))}
+		</nav>
+		<a class="header-cta" href="/visit">Start planning <span aria-hidden="true">↗</span></a>
+	</div>
+</header>

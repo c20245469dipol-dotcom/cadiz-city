@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { landmarks } from "../data/destination";
+---
+
+<BaseLayout
+	title="Landmarks & Nature | Discover Cadiz City"
+	description="Explore the island escapes, coastal heritage, and natural attractions of Cadiz City, Negros Occidental."
+>
+	<main>
+		<PageHero
+			eyebrow="Places with a point of view"
+			title="A coast worth getting to know."
+			description="From an easy island escape to stories held in old stone, find a reason to take the longer way around."
+		/>
+		<section class="catalog section">
+			<div class="wrap">
+				<div class="catalog-heading">
+					<div class="section-kicker"><span>01</span><span class="kicker-rule"></span><span>Field notes from Cadiz</span></div>
+					<p>Six ideas for a day out. Site access, facilities, and transport can change, so check locally before you travel.</p>
+				</div>
+				<div class="landmark-grid">
+					{landmarks.map((place) => (
+						<article class="landmark-card">
+							<div class="landmark-art" aria-hidden="true">
+								<span class="landmark-number">{place.number}</span>
+							</div>
+							<div class="landmark-details">
+								<p class="landmark-category">{place.category}</p>
+								<h2>{place.name}</h2>
+								<p class="landmark-description">{place.description}</p>
+								<a href="/visit" class="landmark-link">Plan a visit <span aria-hidden="true">→</span></a>
+							</div>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+		<section class="landmark-note">
+			<div class="wrap note-inner">
+				<p class="eyebrow">A good guest leaves lightly</p>
+				<h2>Take the view.<br /><em>Leave no trace.</em></h2>
+				<p>Choose local guides where available, ask permission before photographing people, and carry your waste back with you. For updated access information, contact the local tourism office.</p>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.section { padding: 66px 0 100px; }
+	.catalog-heading { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+	.section-kicker { display: flex; flex-shrink: 0; align-items: center; gap: 12px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+	.section-kicker > span:first-child { color: var(--cerulean); }
+	.kicker-rule { width: 30px; height: 1px; background: #b6c4c0; }
+	.catalog-heading > p { max-width: 430px; margin: 0; color: #718084; font-size: 11px; line-height: 1.7; }
+	.landmark-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 18px; }
+	.landmark-card { background: #f3f6f3; }
+	.landmark-art { position: relative; height: 215px; background: linear-gradient(135deg, #237b91, #102d3a); }
+	.landmark-card:nth-child(6n + 2) .landmark-art { background: linear-gradient(135deg, #8b6232, #102d3a); }
+	.landmark-card:nth-child(6n + 3) .landmark-art { background: linear-gradient(135deg, #3e806e, #102d3a); }
+	.landmark-card:nth-child(6n + 4) .landmark-art { background: linear-gradient(135deg, #526d79, #102d3a); }
+	.landmark-card:nth-child(6n + 5) .landmark-art { background: linear-gradient(135deg, #6d7280, #102d3a); }
+	.landmark-card:nth-child(6n) .landmark-art { background: linear-gradient(135deg, #2e7180, #102d3a); }
+	.landmark-number { position: absolute; top: 14px; left: 15px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--white); color: var(--midnight); font-size: 9px; font-weight: 700; }
+	.landmark-details { padding: 22px 22px 20px; }
+	.landmark-category { margin: 0 0 9px; color: var(--cerulean); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+	.landmark-details h2 { min-height: 58px; margin: 0 0 9px; color: var(--midnight); font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
+	.landmark-description { min-height: 62px; margin: 0 0 17px; color: #6f7c80; font-size: 10px; line-height: 1.75; }
+	.landmark-link { display: inline-flex; align-items: center; gap: 12px; color: var(--midnight); font-size: 10px; font-weight: 700; }
+	.landmark-link span { color: var(--ochre); font-size: 15px; }
+	.landmark-note { padding: 70px 0; background: var(--seafoam); }
+	.note-inner { display: grid; grid-template-columns: .8fr 1fr 1fr; align-items: center; gap: 30px; }
+	.note-inner .eyebrow { color: var(--cerulean); }
+	.note-inner h2 { margin: 0; color: var(--midnight); font-family: var(--serif); font-size: clamp(38px, 5vw, 54px); font-weight: 400; letter-spacing: -.04em; line-height: 1.03; }
+	.note-inner h2 em { color: var(--cerulean); font-weight: 400; }
+	.note-inner > p:last-child { margin: 0; color: #596c70; font-size: 11px; line-height: 1.85; }
+	@media (max-width: 800px) {
+		.landmark-grid { grid-template-columns: repeat(2, 1fr); }
+		.catalog-heading { align-items: start; flex-direction: column; gap: 14px; }
+		.note-inner { grid-template-columns: 1fr 1fr; }
+		.note-inner > p:last-child { grid-column: 1 / -1; }
+	}
+	@media (max-width: 560px) {
+		.section { padding: 50px 0 70px; }
+		.landmark-grid { grid-template-columns: 1fr; }
+		.landmark-art { height: 230px; }
+		.landmark-details h2, .landmark-description { min-height: 0; }
+		.note-inner { grid-template-columns: 1fr; }
+		.note-inner > p:last-child { grid-column: auto; }
+	}
+</style>
