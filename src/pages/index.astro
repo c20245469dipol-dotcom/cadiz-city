@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { landmarks, festivals } from "../data/destination";
 
 const highlights = [
-	{ name: landmarks[0].name, type: "Island escape" },
+	{ name: landmarks[0].name, type: "Island escape", image: landmarks[0].image },
 	{ name: festivals[0].name, type: "Cultural celebration" },
 	{ name: landmarks[1].name, type: "Coastal heritage" },
 ];
@@ -48,7 +48,11 @@ const highlights = [
 				</div>
 				<div class="highlight-grid">
 					{highlights.map((item, index) => (
-						<a class:list={["highlight-card", `highlight-card-${index + 1}`]} href={index === 1 ? "/festivals" : "/landmarks"}>
+						<a
+							class:list={["highlight-card", `highlight-card-${index + 1}`]}
+							href={index === 1 ? "/festivals" : "/landmarks"}
+							style={item.image ? `--card-image: url(${item.image})` : undefined}
+						>
 							<div class="card-number">0{index + 1}</div>
 							<div class="highlight-info">
 								<span class="card-type">{item.type}</span>
@@ -109,6 +113,7 @@ const highlights = [
 	.section-heading > .text-link { margin-bottom: 8px; }
 	.highlight-grid { display: grid; grid-template-columns: 1.17fr 1fr 1fr; gap: 16px; }
 	.highlight-card { position: relative; min-height: 390px; overflow: hidden; background: linear-gradient(145deg, #237b91, #102d3a 76%); color: white; }
+	.highlight-card-1 { background-image: linear-gradient(180deg, rgba(16,45,58,.08), rgba(16,45,58,.82)), var(--card-image); background-position: center; background-size: cover; }
 	.highlight-card-2 { margin-top: 42px; }
 	.highlight-card-3 { margin-top: 84px; }
 	.highlight-card-2 { background: linear-gradient(145deg, #8b6232, #102d3a 76%); }

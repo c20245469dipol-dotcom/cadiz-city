@@ -18,12 +18,15 @@ import { landmarks } from "../data/destination";
 			<div class="wrap">
 				<div class="catalog-heading">
 					<div class="section-kicker"><span>01</span><span class="kicker-rule"></span><span>Field notes from Cadiz</span></div>
-					<p>Six ideas for a day out. Site access, facilities, and transport can change, so check locally before you travel.</p>
+					<p>Four ideas for a day out. Site access, facilities, and transport can change, so check locally before you travel.</p>
 				</div>
 				<div class="landmark-grid">
 					{landmarks.map((place) => (
 						<article class="landmark-card">
 							<div class="landmark-art" aria-hidden="true">
+								{place.image && (
+									<img class="landmark-image" src={place.image} alt="" />
+								)}
 								<span class="landmark-number">{place.number}</span>
 							</div>
 							<div class="landmark-details">
@@ -57,6 +60,7 @@ import { landmarks } from "../data/destination";
 	.landmark-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 18px; }
 	.landmark-card { background: #f3f6f3; }
 	.landmark-art { position: relative; height: 215px; background: linear-gradient(135deg, #237b91, #102d3a); }
+	.landmark-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 	.landmark-card:nth-child(6n + 2) .landmark-art { background: linear-gradient(135deg, #8b6232, #102d3a); }
 	.landmark-card:nth-child(6n + 3) .landmark-art { background: linear-gradient(135deg, #3e806e, #102d3a); }
 	.landmark-card:nth-child(6n + 4) .landmark-art { background: linear-gradient(135deg, #526d79, #102d3a); }

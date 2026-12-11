@@ -5,6 +5,7 @@ export const landmarks = [
 		description:
 			"Trade the city bustle for a laid-back island day. Check boat schedules, weather, and visitor arrangements with local operators before setting out.",
 		number: "01",
+		image: "/images/lakawon-island.png",
 	},
 	{
 		name: "Cadiz Viejo Watchtower Ruins",
@@ -12,6 +13,7 @@ export const landmarks = [
 		description:
 			"Pause by the remains of a watchtower and imagine the shoreline as an important lookout for generations past. Please respect the site and its surroundings.",
 		number: "02",
+		image: "/images/cadiz-viejo-watchtower.png",
 	},
 	{
 		name: "Busay Falls",
@@ -19,6 +21,7 @@ export const landmarks = [
 		description:
 			"Take a refreshing detour into the green. Ask locally about the current route and conditions, especially after rain.",
 		number: "03",
+		image: "/images/busay-falls.png",
 	},
 	{
 		name: "Cadiz City Park",
@@ -26,20 +29,7 @@ export const landmarks = [
 		description:
 			"A relaxed place to stretch your legs, take in the neighborhood, and enjoy an easy afternoon outdoors.",
 		number: "04",
-	},
-	{
-		name: "Cadiz City Plaza",
-		category: "Community",
-		description:
-			"Spend a little time in the city center, where everyday Cadiz life and community gatherings take their turn in the spotlight.",
-		number: "05",
-	},
-	{
-		name: "Cadiz Coastline",
-		category: "Sea & shore",
-		description:
-			"Find a quiet stretch of coast and take the day at your own pace. Follow local guidance around swimming, tides, and protected areas.",
-		number: "06",
+		image: "/images/cadiz-city-park.png",
 	},
 ];
 
